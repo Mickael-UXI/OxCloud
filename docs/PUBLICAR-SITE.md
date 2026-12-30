@@ -29,9 +29,10 @@ Os nomes dos botões no painel do Cloudflare podem mudar. A referência oficial 
    arquivos.
 3. Dê um nome ao projeto, envie a pasta `out` (ou o `.zip` dela) e publique.
 
-O endereço sai como `nome-do-projeto.pages.dev`, já com HTTPS. Para atualizar, gere os
-arquivos de novo e envie outra vez. Um projeto criado assim não pode ser ligado ao Git depois:
-para isso, crie outro projeto.
+O endereço já vem com HTTPS. Ele sai como `nome-do-projeto.pages.dev` ou, quando o Cloudflare
+publica como Worker, `nome-do-projeto.sua-conta.workers.dev`. A parte `sua-conta` pode ser
+trocada em **Workers & Pages**, no item **Your subdomain**, e vale para a conta toda. Para
+atualizar, gere os arquivos de novo e envie outra vez.
 
 ### Ligando ao GitHub
 
