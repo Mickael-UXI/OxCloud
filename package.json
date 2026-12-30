@@ -21,7 +21,8 @@
     "test": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
-    "build": "pnpm --filter @oxcloud/web build && tsx scripts/build-server.ts"
+    "build": "pnpm --filter @oxcloud/web build && tsx scripts/build-server.ts",
+    "build:site": "tsx scripts/build-site.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

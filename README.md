@@ -41,7 +41,8 @@ Esta versão roda em uma máquina, com Docker. Ela **não está pronta para prod
 - Docker Engine com os plugins `compose` e `buildx`.
 - Portas livres em `127.0.0.1`: 3000, 4000, 4100, 8080, 9100 a 9119, 55432 e 56379.
 
-Os testes foram executados em Linux. O filtro que impede as aplicações de alcançar redes
+Os testes foram executados em Linux. No Windows, rode tudo dentro do WSL 2, com o Docker ligado
+nele; o Windows sem WSL não foi testado. O filtro que impede as aplicações de alcançar redes
 privadas exige Linux e um runner com privilégio de administrador; sem isso ele fica desligado, e
 o estado aparece na área de operação.
 
@@ -105,6 +106,7 @@ mostrado a quem convida.
 | `pnpm test:integration`       | Testes com PostgreSQL, Redis e Docker reais (pare o `pnpm dev` antes) |
 | `pnpm test:e2e`               | Jornada no navegador, com teclado e tela de celular                   |
 | `pnpm build`                  | Build do painel e dos servidores                                      |
+| `pnpm build:site`             | Página de apresentação em arquivos estáticos                          |
 | `pnpm user:create`            | Cria uma conta com o cadastro público fechado                         |
 | `pnpm operator:grant <email>` | Dá acesso à área de operação da plataforma                            |
 
@@ -127,6 +129,7 @@ preenche somente o que estiver vazio. Integrações opcionais:
 - [Segurança e isolamento](docs/SEGURANCA.md)
 - [API HTTP](docs/API.md)
 - [Integrações](docs/INTEGRACOES.md)
+- [Publicar a página de apresentação](docs/PUBLICAR-SITE.md)
 - [Roteiro de demonstração](docs/DEMONSTRACAO.md)
 - [Progresso e testes](docs/PROGRESSO.md)
 

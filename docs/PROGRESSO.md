@@ -60,8 +60,9 @@ Em 30/12/2026, em Linux com Docker:
 | ----------------------- | ----------------- |
 | `pnpm lint`             | sem erros         |
 | `pnpm typecheck`        | sem erros         |
-| `pnpm test`             | 44 de 44 passaram |
+| `pnpm test`             | 55 de 55 passaram |
 | `pnpm build`            | concluído         |
+| `pnpm build:site`       | concluído         |
 | `pnpm test:integration` | 68 de 68 passaram |
 | `pnpm test:e2e`         | 3 de 3 passaram   |
 
@@ -85,20 +86,21 @@ e a instalação limpa com outra instalação presente no mesmo computador.
 | Planos, cotas e assinaturas            | Provedor simulado    | Preços fictícios; falta validar com chaves de teste do Stripe                                     |
 | Telas, temas e navegação por teclado   | Comprovado           | Jornada em Chromium; outros navegadores não foram testados                                        |
 | Cena 3D, animações e trilha ambiente   | Verificado em tela   | Chromium sem placa de vídeo; `landing.spec.ts` cobre teclado, música sob comando e falta de WebGL |
-| Integração contínua                    | Depende de terceiros | O fluxo em `.github/workflows` nunca rodou no GitHub                                              |
+| Integração contínua                    | Comprovado           | Os dois trabalhos passaram no GitHub, no pull request da plataforma                               |
+| Página de apresentação estática        | Verificado em tela   | Início, documentação e 404 em 360, 390, 768 e 1440 px; ainda não publicada em um provedor         |
 
 ## Pendências e próximas ações
 
-| Pendência                                        | Bloqueio concreto                         | Próxima ação                                                            |
-| ------------------------------------------------ | ----------------------------------------- | ----------------------------------------------------------------------- |
-| Rodar a integração contínua no GitHub            | O fluxo só dispara em pull request e main | Abrir um pull request e acompanhar a primeira execução                  |
-| Validar GitHub real                              | GitHub App e endereço público de webhook  | Seguir [Integrações](INTEGRACOES.md#github-app) e publicar um push      |
-| Validar Stripe em modo de teste                  | Chaves de teste                           | Seguir [Integrações](INTEGRACOES.md#stripe-em-modo-de-teste)            |
-| HTTPS e domínios reais                           | Domínio e servidor com porta 443          | Configurar o proxy e testar a emissão                                   |
-| Aceitar código de desconhecidos                  | Falta isolamento por máquina virtual      | Ver os pré-requisitos em [Segurança](SEGURANCA.md)                      |
-| Cota rígida de disco                             | O motor de containers local não a impõe   | Usar armazenamento com cota por volume antes de prometer limite         |
-| Modo de drenagem do agente                       | Não implementado                          | Parada controlada descrita em [Segurança](SEGURANCA.md)                 |
-| Conferir a cena 3D e a trilha em aparelhos reais | Sem placa de vídeo nem saída de áudio     | Abrir a página inicial em um computador e um celular e ajustar o volume |
+| Pendência                                        | Bloqueio concreto                        | Próxima ação                                                            |
+| ------------------------------------------------ | ---------------------------------------- | ----------------------------------------------------------------------- |
+| Publicar a página de apresentação                | Contato do botão e conta no provedor     | Seguir [Publicar a página](PUBLICAR-SITE.md)                            |
+| Validar GitHub real                              | GitHub App e endereço público de webhook | Seguir [Integrações](INTEGRACOES.md#github-app) e publicar um push      |
+| Validar Stripe em modo de teste                  | Chaves de teste                          | Seguir [Integrações](INTEGRACOES.md#stripe-em-modo-de-teste)            |
+| HTTPS e domínios reais                           | Domínio e servidor com porta 443         | Configurar o proxy e testar a emissão                                   |
+| Aceitar código de desconhecidos                  | Falta isolamento por máquina virtual     | Ver os pré-requisitos em [Segurança](SEGURANCA.md)                      |
+| Cota rígida de disco                             | O motor de containers local não a impõe  | Usar armazenamento com cota por volume antes de prometer limite         |
+| Modo de drenagem do agente                       | Não implementado                         | Parada controlada descrita em [Segurança](SEGURANCA.md)                 |
+| Conferir a cena 3D e a trilha em aparelhos reais | Sem placa de vídeo nem saída de áudio    | Abrir a página inicial em um computador e um celular e ajustar o volume |
 
 Para retomar o trabalho, rode os comandos de [Como reproduzir](#como-reproduzir) e comece pela
 primeira linha desta tabela que não dependa de terceiros.
