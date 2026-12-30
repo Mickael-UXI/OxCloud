@@ -25,6 +25,20 @@ const config: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   transpilePackages: ['@oxcloud/config', '@oxcloud/contracts'],
+  // The API only accepts the panel at its configured address, so signing in would fail
+  // for someone who typed the numeric one.
+  async redirects() {
+    const panel = new URL(process.env.PANEL_URL || 'http://localhost:3000');
+    if (panel.hostname !== 'localhost') return [];
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host' as const, value: '127.0.0.1' }],
+        destination: `${panel.origin}/:path*`,
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

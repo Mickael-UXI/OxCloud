@@ -41,7 +41,8 @@ Esta versão roda em uma máquina, com Docker. Ela **não está pronta para prod
 - Docker Engine com os plugins `compose` e `buildx`.
 - Portas livres em `127.0.0.1`: 3000, 4000, 4100, 8080, 9100 a 9119, 55432 e 56379.
 
-Os testes foram executados em Linux. O filtro que impede as aplicações de alcançar redes
+Os testes foram executados em Linux. No Windows, rode tudo dentro do WSL 2, com o Docker ligado
+nele; o Windows sem WSL não foi testado. O filtro que impede as aplicações de alcançar redes
 privadas exige Linux e um runner com privilégio de administrador; sem isso ele fica desligado, e
 o estado aparece na área de operação.
 
