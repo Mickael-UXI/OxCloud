@@ -1,0 +1,38 @@
+{
+  "name": "@oxcloud/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1",
+    "typecheck": "next typegen && tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/sora": "6.0.1",
+    "@fontsource/ibm-plex-mono": "6.0.1",
+    "@fontsource/ibm-plex-sans": "6.0.1",
+    "@oxcloud/config": "workspace:*",
+    "@oxcloud/contracts": "workspace:*",
+    "@tanstack/react-query": "5.109.0",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "lucide-react": "1.97.0",
+    "motion": "15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^22.19.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}

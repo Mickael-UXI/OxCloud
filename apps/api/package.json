@@ -1,0 +1,28 @@
+{
+  "name": "@oxcloud/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts",
+    "./auth": "./src/auth.ts"
+  },
+  "dependencies": {
+    "@oxcloud/config": "workspace:*",
+    "@oxcloud/contracts": "workspace:*",
+    "@oxcloud/core": "workspace:*",
+    "@oxcloud/db": "workspace:*",
+    "@fastify/cors": "11.4.3",
+    "@fastify/swagger": "9.10.0",
+    "@fastify/websocket": "11.3.8",
+    "@octokit/webhooks-methods": "6.0.0",
+    "better-auth": "1.7.32",
+    "drizzle-orm": "0.45.4",
+    "fastify": "5.12.10",
+    "fastify-type-provider-zod": "7.0.0",
+    "ioredis": "6.2.0",
+    "stripe": "23.4.0",
+    "ws": "8.23.4",
+    "zod": "4.6.7"
+  }
+}

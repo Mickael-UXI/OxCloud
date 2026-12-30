@@ -1,0 +1,51 @@
+{
+  "name": "oxcloud",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup:local": "tsx scripts/setup-local.ts",
+    "dev": "tsx scripts/dev.ts",
+    "demo": "tsx --env-file=.env scripts/demo.ts",
+    "user:create": "tsx --env-file=.env scripts/user-create.ts",
+    "operator:grant": "tsx --env-file=.env scripts/operator-grant.ts",
+    "db:generate": "pnpm --filter @oxcloud/db generate",
+    "db:migrate": "tsx --env-file=.env packages/db/src/migrate-cli.ts",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && pnpm --filter @oxcloud/web typecheck",
+    "test": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:e2e": "playwright test",
+    "build": "pnpm --filter @oxcloud/web build && tsx scripts/build-server.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@octokit/webhooks-methods": "6.0.0",
+    "@playwright/test": "1.63.0",
+    "@types/dockerode": "4.0.2",
+    "@types/node": "^22.19.0",
+    "@types/ws": "^8.18.1",
+    "drizzle-orm": "0.45.4",
+    "esbuild": "^0.27.0",
+    "ioredis": "6.2.0",
+    "postgres": "3.4.9",
+    "tsx": "4.23.18",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "ws": "8.23.4"
+  },
+  "dependencies": {
+    "@oxcloud/api": "workspace:*",
+    "@oxcloud/config": "workspace:*",
+    "@oxcloud/contracts": "workspace:*",
+    "@oxcloud/core": "workspace:*",
+    "@oxcloud/db": "workspace:*",
+    "@oxcloud/runner": "workspace:*",
+    "@oxcloud/worker": "workspace:*"
+  }
+}

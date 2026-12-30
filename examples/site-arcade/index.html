@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arcade</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Arcade</h1>
+      <p>Acerte o alvo quantas vezes conseguir em 20 segundos.</p>
+      <div class="hud">
+        <span>Pontos: <strong id="score">0</strong></span>
+        <span>Tempo: <strong id="time">20</strong></span>
+        <button id="start" type="button">Jogar</button>
+      </div>
+      <section id="board" aria-label="Área do jogo">
+        <button id="target" type="button" hidden aria-label="Alvo"></button>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
