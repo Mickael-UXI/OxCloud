@@ -105,6 +105,7 @@ mostrado a quem convida.
 | `pnpm test:integration`       | Testes com PostgreSQL, Redis e Docker reais (pare o `pnpm dev` antes) |
 | `pnpm test:e2e`               | Jornada no navegador, com teclado e tela de celular                   |
 | `pnpm build`                  | Build do painel e dos servidores                                      |
+| `pnpm build:site`             | Página de apresentação em arquivos estáticos                          |
 | `pnpm user:create`            | Cria uma conta com o cadastro público fechado                         |
 | `pnpm operator:grant <email>` | Dá acesso à área de operação da plataforma                            |
 
@@ -127,6 +128,7 @@ preenche somente o que estiver vazio. Integrações opcionais:
 - [Segurança e isolamento](docs/SEGURANCA.md)
 - [API HTTP](docs/API.md)
 - [Integrações](docs/INTEGRACOES.md)
+- [Publicar a página de apresentação](docs/PUBLICAR-SITE.md)
 - [Roteiro de demonstração](docs/DEMONSTRACAO.md)
 - [Progresso e testes](docs/PROGRESSO.md)
 

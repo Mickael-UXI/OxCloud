@@ -3,7 +3,7 @@
 import { BRAND } from '@oxcloud/config/brand';
 import { motion, useScroll, useTransform } from 'motion/react';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { useStill } from '@/lib/use-still';
 import { Cover } from '../fx/cover';
 import { Headline } from '../fx/headline';
@@ -14,7 +14,18 @@ import { LaunchConsole } from './launch-console';
 
 const words = (text: string) => text.split(' ').map((word) => ({ key: word, node: word }));
 
-export function Hero() {
+const PANEL_ACTIONS = (
+  <>
+    <Link href="/painel" className="btn-launch">
+      Publicar um projeto
+    </Link>
+    <Link href="/docs" className="btn-ghost">
+      Ler a documentação
+    </Link>
+  </>
+);
+
+export function Hero({ actions = PANEL_ACTIONS, note }: { actions?: ReactNode; note?: string }) {
   const root = useRef<HTMLElement>(null);
   const still = useStill();
   const { scrollYProgress } = useScroll({ target: root, offset: ['start start', 'end start'] });
@@ -44,13 +55,9 @@ export function Hero() {
             Veja o que está rodando, se está saudável e o que mudou por último, sem adivinhar.
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <Link href="/painel" className="btn-launch">
-              Publicar um projeto
-            </Link>
-            <Link href="/docs" className="btn-ghost">
-              Ler a documentação
-            </Link>
+            {actions}
           </div>
+          {note ? <p className="mt-4 text-sm text-white/65">{note}</p> : null}
         </div>
         <SceneCanvas controls className="hero-scene" />
       </div>

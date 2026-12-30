@@ -32,6 +32,9 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm build:site
+        env:
+          SITE_CONTACT_URL: mailto:contato@example.com
 
   docker:
     name: Integração e navegador com Docker

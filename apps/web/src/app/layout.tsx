@@ -7,6 +7,7 @@ import './globals.css';
 import { BRAND } from '@oxcloud/config/brand';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { THEME_SCRIPT } from '@/lib/theme-script';
 import { Providers } from './providers';
 
 const description = 'Publique bots, APIs HTTP e sites estáticos e acompanhe logs, saúde e versões.';
@@ -21,15 +22,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
-// Applied before the first paint so the saved theme never flashes.
-const themeScript = `try{var t=localStorage.getItem('oxc-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant script that sets the theme before paint. */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         <Providers>{children}</Providers>
