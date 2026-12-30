@@ -1,0 +1,15 @@
+{
+  "name": "@oxcloud/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./brand": "./src/brand.ts",
+    "./plans": "./src/plans.ts",
+    "./limits": "./src/limits.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

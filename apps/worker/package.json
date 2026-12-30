@@ -1,0 +1,19 @@
+{
+  "name": "@oxcloud/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/app.ts"
+  },
+  "dependencies": {
+    "@oxcloud/config": "workspace:*",
+    "@oxcloud/contracts": "workspace:*",
+    "@oxcloud/core": "workspace:*",
+    "@oxcloud/db": "workspace:*",
+    "bullmq": "6.9.8",
+    "drizzle-orm": "0.45.4",
+    "ioredis": "6.2.0",
+    "zod": "4.6.7"
+  }
+}
